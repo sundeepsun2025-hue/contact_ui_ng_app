@@ -16,9 +16,9 @@
             <td>{{contact.contactEmail}}</td>
             <td>{{contact.contactNum}}</td>
             <td>
-              <button class="btn btn-danger" (click)="deleteContact(contact.contactId)">Delete</button>
+              <button class="btn btn-danger" (click)="deleteContact(contact.contactId!)">Delete</button>
             &nbsp;
-              <button class="btn btn-info" (click)="editContact(contact.contactId)">Edit</button>
+              <button class="btn btn-info" (click)="editContact(contact.contactId!)">Edit</button>
             </td>
         </tr>
     </tbody>

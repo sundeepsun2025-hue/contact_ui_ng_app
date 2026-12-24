@@ -2,33 +2,35 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
- name: contactuiappdeployment
+ name: contactfrontendappdeployment
 spec:
- replicas: 1
+ replicas: 2
  selector:
    matchLabels:
-     app: contactui
+     app: contactfrontend
  template:
   metadata:
-   name: contactui
+   name: contactfrontend
    labels:
-     app: contactui
+     app: contactfrontend
   spec:
     containers:
-    - name: contactuicontainer
-      image: ashokit/contact_ui_app
+    - name: contactfrontendcontainer
+      image: sundeep26/contact_ui_ng_app:latest
+      imagePullPolicy: Always
       ports:
       - containerPort: 80
 ---
 apiVersion: v1
 kind: Service
 metadata:
- name: contactuisvc
+ name: contactfrontendsvc
 spec:
-  type: LoadBalancer
+  type: NodePort
   selector:
-   app: contactui
+   app: contactfrontend
   ports:
    - port: 80
      targetPort: 80
+     nodePort: 30004
 ...

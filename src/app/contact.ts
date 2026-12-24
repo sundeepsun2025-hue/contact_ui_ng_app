@@ -1,5 +1,5 @@
 export class Contact {
-    contactId:number=0;
+    contactId?:number;
 	contactName:string="";
 	contactEmail:string="";
 	contactNum:number=0;
